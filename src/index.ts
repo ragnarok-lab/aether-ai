@@ -70,6 +70,10 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
   if (url.pathname === "/api/health") return json({ ok: true, name: "AETHER", version: "0.1.0", region: "EU" });
 
+  if ((url.pathname === "/api/signup" || url.pathname === "/api/login") && request.method === "POST") {
+    return json({ error: "AETHER is public. Accounts and sign-in are disabled." }, 410);
+  }
+
   if (request.method === "POST" && url.pathname === "/api/signup") {
     const body: any = await request.json();
     const email = String(body.email ?? "").trim().toLowerCase();
