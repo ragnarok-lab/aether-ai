@@ -138,7 +138,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       .bind(memoryId, user.workspace_id, user.id, content).run();
     return json({ id: memoryId, ok: true, trust_level: "reviewed" }, 201);
   }
-  const memoryMatch = url.pathname.match(/^\\/api\\/memories\\/([a-f0-9-]+)$/i);
+  const memoryMatch = url.pathname.match(/^\/api\/memories\/([a-f0-9-]+)$/i);
   if (memoryMatch && request.method === "PATCH") {
     const body: any = await request.json();
     const trust = String(body.trust_level ?? "");
