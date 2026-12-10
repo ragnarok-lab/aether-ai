@@ -53,3 +53,7 @@ Cloud-first, multi-user AI workspace MVP. The current implementation includes ac
 - Learning is currently explicit memory plus a schema for experiments/evaluations; no automatic model-weight updates occur.
 - Add rate limiting, email verification, password reset, CSRF/session hardening, and a production security review before inviting external users.
 - The initial MVP uses a basic email/password flow. For production multi-user rollout, prefer managed identity or Cloudflare Access/Zero Trust integration.
+
+
+## Public access
+AETHER is configured for anonymous public chat. No account is required; anonymous chat requests are not stored as conversations.
